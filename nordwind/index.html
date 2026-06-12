@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORDWIND — Экспедиции, которые меняют людей</title>
+  <meta name="description" content="Авторские экспедиции в самые дикие уголки планеты: горы, фьорды, пустыни и северное сияние. Малые группы, профессиональные гиды.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="preloader__logo"><span>NORD<b style="color:var(--primary)">WIND</b></span></div>
+    <div class="preloader__bar"><i></i></div>
+    <div class="preloader__count">0%</div>
+  </div>
+
+  <!-- Page transition -->
+  <div class="page-transition">
+    <div class="page-transition__panel"></div>
+    <div class="page-transition__panel"></div>
+    <div class="page-transition__panel"></div>
+  </div>
+
+  <div class="scroll-progress"></div>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="logo" aria-label="NORDWIND — на главную">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-10 4 6 3-4 5 8z" stroke="#38bdf8"/><circle cx="18" cy="6" r="2" stroke="#f97316"/></svg>
+          NORD<b>WIND</b>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="index.html" class="is-active">Главная</a>
+          <a href="tours.html">Экспедиции</a>
+          <a href="gallery.html">Галерея</a>
+          <a href="about.html">О нас</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <a href="contacts.html" class="btn btn--primary header__cta" data-magnetic>Забронировать</a>
+        <button class="burger" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu">
+    <a href="index.html" class="is-active">Главная</a>
+    <a href="tours.html">Экспедиции</a>
+    <a href="gallery.html">Галерея</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__bg">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=80"
+             onerror="this.onerror=null;this.src='https://picsum.photos/seed/nordhero/2000/1200'"
+             alt="Звёздное небо над заснеженными горами">
+      </div>
+      <div class="container hero__content">
+        <span class="eyebrow" data-hero-fade>Экспедиции · 2026</span>
+        <h1 class="hero__title h-display">
+          <span class="line"><span>Дальше, чем</span></span>
+          <span class="line"><span>заканчивается <span class="text-primary">карта</span></span></span>
+        </h1>
+        <p class="hero__sub" data-hero-fade>
+          Авторские маршруты в самые дикие уголки планеты — от исландских фьордов
+          до пустынь Намибии. Малые группы, сильные гиды, ноль случайных людей.
+        </p>
+        <div class="hero__actions" data-hero-fade>
+          <a href="tours.html" class="btn btn--primary" data-magnetic>
+            Выбрать экспедицию
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="about.html" class="btn btn--ghost" data-magnetic>Как мы работаем</a>
+        </div>
+        <div class="hero__meta" data-hero-fade>
+          <div class="hero__meta-item">
+            <div class="num"><i data-count="48">0</i></div>
+            <div class="label">маршрутов по миру</div>
+          </div>
+          <div class="hero__meta-item">
+            <div class="num"><i data-count="3200">0</i>+</div>
+            <div class="label">участников экспедиций</div>
+          </div>
+          <div class="hero__meta-item">
+            <div class="num"><i data-count="12">0</i> лет</div>
+            <div class="label">в дикой природе</div>
+          </div>
+          <div class="hero__meta-item">
+            <div class="num">4.<i data-count="9">0</i></div>
+            <div class="label">средний рейтинг</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">Листай вниз <i></i></div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Исландия <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Патагония <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Непал <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Норвегия <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Намибия <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Киргизия <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg></span>
+        <span class="marquee__item">Исландия <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Патагония <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Непал <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Норвегия <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Намибия <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg> Киргизия <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg></span>
+      </div>
+    </div>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section">
+      <div class="float-orb float-orb--blue" style="top:-80px; right:-120px;"></div>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Почему NORDWIND</span>
+          <h2 class="h-xl" data-reveal>Приключение без компромиссов</h2>
+          <p data-reveal>Мы делаем экспедиции, в которые сами хотели бы поехать. Без толп туристов, наспех собранных программ и «посмотрите налево».</p>
+        </div>
+        <div class="grid-4" data-stagger>
+          <article class="feature">
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            </div>
+            <h3>Группы до 10 человек</h3>
+            <p>Никаких автобусов на 50 мест. Каждый участник — часть команды, а не номер в списке.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Безопасность — религия</h3>
+            <p>Сертифицированные гиды, спутниковая связь, страховка и продуманные планы эвакуации.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Авторские маршруты</h3>
+            <p>Каждый маршрут мы прошли сами — дважды. Только проверенные тропы, лагеря и локации.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h3>Фотограф в команде</h3>
+            <p>Из каждой экспедиции вы привозите не только эмоции, но и профессиональные кадры.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED TOURS ============ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Ближайшие старты</span>
+          <h2 class="h-xl" data-reveal>Экспедиции этого сезона</h2>
+        </div>
+        <div class="grid-3" data-stagger>
+          <article class="tour-card" data-tilt>
+            <div class="tour-card__media" data-parallax>
+              <img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/iceland/900/675'"
+                   alt="Водопад в Исландии" loading="lazy">
+              <span class="tour-card__badge tour-card__badge--hot">Хит сезона</span>
+            </div>
+            <div class="tour-card__body">
+              <h3 class="tour-card__title">Исландия: земля льда и огня</h3>
+              <p class="tour-card__desc">Вулканы, чёрные пляжи, ледниковые лагуны и охота за северным сиянием.</p>
+              <div class="tour-card__meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>8 дней</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-10 4 6 3-4 5 8z"/></svg>Средний</span>
+              </div>
+              <div class="tour-card__foot">
+                <div class="tour-card__price">от 2 190 € <small>/ чел</small></div>
+                <a href="tours.html" class="text-primary" style="font-weight:700; font-size:0.9rem;">Подробнее →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-card" data-tilt>
+            <div class="tour-card__media" data-parallax>
+              <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/nepal/900/675'"
+                   alt="Гималайские вершины в Непале" loading="lazy">
+              <span class="tour-card__badge">Треккинг</span>
+            </div>
+            <div class="tour-card__body">
+              <h3 class="tour-card__title">Непал: тропа к Эвересту</h3>
+              <p class="tour-card__desc">Классический трек к базовому лагерю Эвереста через деревни шерпов.</p>
+              <div class="tour-card__meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>14 дней</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-10 4 6 3-4 5 8z"/></svg>Сложный</span>
+              </div>
+              <div class="tour-card__foot">
+                <div class="tour-card__price">от 1 890 € <small>/ чел</small></div>
+                <a href="tours.html" class="text-primary" style="font-weight:700; font-size:0.9rem;">Подробнее →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tour-card" data-tilt>
+            <div class="tour-card__media" data-parallax>
+              <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=80"
+                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/namibia/900/675'"
+                   alt="Дорога через пустыню" loading="lazy">
+              <span class="tour-card__badge">Фото-тур</span>
+            </div>
+            <div class="tour-card__body">
+              <h3 class="tour-card__title">Намибия: красные дюны</h3>
+              <p class="tour-card__desc">Мёртвая долина Дедвлей, дюны Соссусфлей и сафари по национальным паркам.</p>
+              <div class="tour-card__meta">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>10 дней</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-10 4 6 3-4 5 8z"/></svg>Лёгкий</span>
+              </div>
+              <div class="tour-card__foot">
+                <div class="tour-card__price">от 2 540 € <small>/ чел</small></div>
+                <a href="tours.html" class="text-primary" style="font-weight:700; font-size:0.9rem;">Подробнее →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div style="text-align:center; margin-top:48px;" data-reveal>
+          <a href="tours.html" class="btn btn--ghost" data-magnetic>
+            Все 48 маршрутов
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SPLIT / STORY ============ -->
+    <section class="section stats-band">
+      <div class="container">
+        <div class="split">
+          <div class="split__media" data-parallax data-reveal="left">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=80"
+                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/hiking/1000/1250'"
+                 alt="Группа туристов поднимается по горной тропе" loading="lazy">
+            <div class="split__tag"><b>−40%</b> стресса после первой же недели в горах*</div>
+          </div>
+          <div>
+            <span class="eyebrow" data-reveal>Философия</span>
+            <h2 class="h-xl" data-reveal>Мы продаём не туры.<br>Мы возвращаем <span class="text-accent">жажду жить</span></h2>
+            <p class="text-muted" data-reveal style="margin-top:18px;">
+              Городская рутина стирает ощущение настоящего. Неделя в дикой природе
+              перезагружает сильнее, чем месяц отпуска у бассейна. Проверено тремя
+              тысячами наших участников.
+            </p>
+            <ul class="checklist" data-stagger>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><b>Полное сопровождение</b> — от визы и билетов до прокатного снаряжения.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><b>Честная сложность</b> — мы заранее говорим, к чему готовиться, и готовим вас.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><b>Возврат 100%</b> — если экспедиция отменяется по нашей вине.</span>
+              </li>
+            </ul>
+            <div style="margin-top:34px;" data-reveal>
+              <a href="about.html" class="btn btn--primary" data-magnetic>
+                Узнать нашу историю
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section">
+      <div class="float-orb float-orb--orange" style="bottom:-60px; left:-140px;"></div>
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Отзывы</span>
+          <h2 class="h-xl" data-reveal>3 200 человек уже вернулись другими</h2>
+        </div>
+        <div class="grid-3" data-stagger>
+          <article class="testimonial">
+            <div class="testimonial__stars" aria-label="Оценка 5 из 5">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            </div>
+            <p>«Исландия с NORDWIND — лучшие 8 дней за последние лет пять. Организация на уровне швейцарских часов, при этом ощущение настоящего приключения, а не экскурсии».</p>
+            <div class="testimonial__author">
+              <img src="https://i.pravatar.cc/100?img=12" alt="Фото Дмитрия" loading="lazy">
+              <div><b>Дмитрий К.</b><span>Исландия, сентябрь 2025</span></div>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial__stars" aria-label="Оценка 5 из 5">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            </div>
+            <p>«Шла в Непал с лёгкой паникой — дойду ли. Гиды выстроили темп так, что дошла вся группа. Базовый лагерь Эвереста — теперь моя точка отсчёта в жизни».</p>
+            <div class="testimonial__author">
+              <img src="https://i.pravatar.cc/100?img=47" alt="Фото Анны" loading="lazy">
+              <div><b>Анна С.</b><span>Непал, октябрь 2025</span></div>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="testimonial__stars" aria-label="Оценка 5 из 5">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            </div>
+            <p>«Намибия — космос на Земле. Отдельное спасибо за фотографа в команде: 400 кадров, которые я бы сам никогда не снял. Еду с ними в Патагонию весной».</p>
+            <div class="testimonial__author">
+              <img src="https://i.pravatar.cc/100?img=33" alt="Фото Игоря" loading="lazy">
+              <div><b>Игорь В.</b><span>Намибия, март 2025</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-banner" data-reveal="zoom">
+          <div class="cta-banner__bg" data-parallax>
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80"
+                 onerror="this.onerror=null;this.src='https://picsum.photos/seed/ctamount/1800/900'"
+                 alt="Горный хребет на закате" loading="lazy">
+          </div>
+          <span class="eyebrow" style="justify-content:center;">Места ограничены</span>
+          <h2 class="h-xl">Следующая экспедиция стартует через 23 дня</h2>
+          <p>Оставьте заявку — подберём маршрут под ваш уровень, бюджет и отпуск. Это бесплатно и ни к чему не обязывает.</p>
+          <a href="contacts.html" class="btn btn--primary" data-magnetic>
+            Подобрать экспедицию
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <a href="index.html" class="logo">NORD<b>WIND</b></a>
+          <p>Авторские экспедиции в дикую природу с 2014 года. Горы, фьорды, пустыни и северное сияние — без случайных людей.</p>
+          <div class="footer__socials">
+            <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.51l-.38 5.36c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.9L22.9 3.8c.31-1.43-.52-1.99-1.46-1.64L2.4 9.5c-1.4.54-1.38 1.32-.24 1.67l4.87 1.52L18.3 5.55c.53-.35 1.02-.16.62.19L9.04 15.51z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></a>
+            <a href="#" aria-label="VK"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.16 18.99c-6.07 0-9.95-4.22-10.1-11.2h3.07c.1 5.13 2.42 7.32 4.22 7.77V7.79h2.93v4.43c1.76-.19 3.6-2.21 4.22-4.43h2.9c-.47 2.73-2.43 4.75-3.82 5.58 1.39.67 3.62 2.44 4.48 5.62h-3.18c-.67-2.12-2.3-3.76-4.6-3.99v3.99h-.12z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tours.html">Экспедиции</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="about.html">О нас</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Направления</h4>
+          <ul>
+            <li><a href="tours.html">Исландия</a></li>
+            <li><a href="tours.html">Непал</a></li>
+            <li><a href="tours.html">Патагония</a></li>
+            <li><a href="tours.html">Намибия</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="tel:+74950000000">+7 (495) 000-00-00</a></li>
+            <li><a href="mailto:hello@nordwind.example">hello@nordwind.example</a></li>
+            <li><a href="contacts.html">Москва, Большой Саввинский пер., 12</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 NORDWIND Expeditions. Демонстрационный сайт.</span>
+        <span>Сделано с любовью к диким местам</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

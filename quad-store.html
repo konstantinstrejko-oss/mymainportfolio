@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#15130F">
+<title>ГРЯЗЬ&ЖЕЛЕЗО — запчасти для квадроциклов и мототехники</title>
+<meta name="description" content="Запчасти для квадроциклов CFMOTO, BRP, Polaris, Stels в наличии. Подбор по модели за 10 минут, отправка в день заказа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15130F;
+  --surface:#211D16;
+  --ink:#F2EDE4;
+  --muted:#A89B86;
+  --accent:#FF6B1A;
+  --accent-deep:#D9520A;
+  --dust:#C7B299;
+  --ok:#7CB342;
+  --ease-out:cubic-bezier(0,0,.2,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Onest',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px;overflow-x:hidden}
+h1,h2,h3{font-family:'Russo One',sans-serif;line-height:1.12;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:break-word}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+img{max-width:100%;display:block}
+
+/* ===== LIQUID GLASS (тёмная версия) ===== */
+.glass{
+  position:relative;isolation:isolate;
+  background:rgba(28,24,18,.46);
+  border:1px solid rgba(255,225,190,.16);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,.45),
+    inset 1.5px 1.5px 1px -1px rgba(255,235,210,.35),
+    inset -1.5px -1.5px 1px -1px rgba(255,235,210,.18),
+    inset 0 0 6px 6px rgba(255,235,210,.05);
+}
+.glass::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);
+  backdrop-filter:blur(14px) saturate(1.5);
+}
+.glass-liquid::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;
+  backdrop-filter:url(#liquid-glass);
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes enter-scale{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.anim{opacity:0;animation:enter 450ms var(--ease-out) forwards}
+.anim-scale{opacity:0;animation:enter-scale 500ms var(--ease-out) forwards}
+.d1{animation-delay:70ms}.d2{animation-delay:140ms}.d3{animation-delay:210ms}.d4{animation-delay:280ms}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out)}
+.reveal.is-in{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(16px);transition:opacity 380ms var(--ease-out),transform 380ms var(--ease-out)}
+.stagger.is-in>*{opacity:1;transform:none}
+.stagger.is-in>*:nth-child(1){transition-delay:0ms}
+.stagger.is-in>*:nth-child(2){transition-delay:60ms}
+.stagger.is-in>*:nth-child(3){transition-delay:120ms}
+.stagger.is-in>*:nth-child(4){transition-delay:180ms}
+.stagger.is-in>*:nth-child(5){transition-delay:240ms}
+.stagger.is-in>*:nth-child(6){transition-delay:300ms}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:50;padding:10px max(20px,env(safe-area-inset-left)) 10px max(20px,env(safe-area-inset-right))}
+.nav{max-width:1140px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border-radius:16px;padding:10px 16px}
+.logo{font-family:'Russo One';font-size:17px;letter-spacing:.02em}
+.logo b{color:var(--accent)}
+.nav a.btn-small{background:var(--accent);color:#1A0E02;padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center;transition:transform 150ms var(--ease-out),filter 150ms var(--ease-out)}
+.nav a.btn-small:hover{filter:brightness(1.1)}
+.nav a.btn-small:active{transform:scale(.97)}
+
+/* ===== HERO с фото ===== */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;margin-top:-78px;overflow:hidden}
+.hero-bg{position:absolute;inset:-12% 0;z-index:-2;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,19,15,.55) 0%,rgba(21,19,15,.15) 40%,rgba(21,19,15,.92) 100%)}
+.hero-inner{position:relative;width:100%;padding:140px 0 56px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dust);margin-bottom:20px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);display:inline-block}
+.hero h1{font-size:clamp(32px,6vw,72px);margin-bottom:18px;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:clamp(16px,2.2vw,20px);color:#E5DCCB;max-width:52ch;margin-bottom:30px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.search-bar{display:flex;gap:10px;border-radius:18px;padding:10px;max-width:640px;margin-bottom:26px}
+.search-bar input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--ink);font-family:'Onest';font-size:16px;padding:10px 12px}
+.search-bar input::placeholder{color:var(--muted)}
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Onest';font-weight:700;font-size:clamp(15px,2vw,17px);
+  min-height:52px;padding:14px 26px;border-radius:14px;text-decoration:none;
+  transition:transform 150ms var(--ease-out),box-shadow 200ms var(--ease-out),filter 200ms var(--ease-out);
+  cursor:pointer;border:none;text-align:center;white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn .shine{pointer-events:none;position:absolute;inset:0;opacity:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-60%)}
+.btn:active .shine{opacity:.5;animation:sweep 450ms var(--ease-out)}
+@keyframes sweep{to{transform:translateX(60%)}}
+.btn-cta{
+  background:linear-gradient(to top,var(--accent-deep),var(--accent));color:#1A0E02;
+  box-shadow:0 8px 24px rgba(255,107,26,.4),inset 0 1px 0 rgba(255,255,255,.35);
+  border:1px solid rgba(120,45,0,.5);border-bottom-width:2px;
+}
+.btn-cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-glass{color:var(--ink);border-radius:14px}
+.btn-glass:hover{transform:translateY(-2px)}
+.hero-stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{border-radius:16px;padding:14px 20px;min-width:130px}
+.stat b{font-family:'Russo One';font-size:clamp(20px,3vw,28px);display:block;color:var(--accent)}
+.stat span{font-size:13px;color:var(--dust)}
+
+/* ===== MARQUEE брендов ===== */
+.marquee{border-top:1px solid rgba(255,225,190,.12);border-bottom:1px solid rgba(255,225,190,.12);overflow:hidden;padding:16px 0;background:rgba(0,0,0,.25)}
+.marquee-track{display:flex;gap:54px;width:max-content;animation:scroll 26s linear infinite}
+.marquee-track span{font-family:'Russo One';font-size:18px;color:var(--dust);opacity:.75;white-space:nowrap;letter-spacing:.06em}
+.marquee-track span i{font-style:normal;color:var(--accent);margin-right:10px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee:hover .marquee-track{animation-play-state:paused}
+
+/* ===== СЕКЦИИ ===== */
+section{padding:72px 0}
+.sec-title{font-size:clamp(24px,3.8vw,42px);margin-bottom:14px}
+.sec-title em{font-style:normal;color:var(--accent)}
+.sec-sub{color:var(--muted);font-size:clamp(16px,2.2vw,18px);max-width:62ch;margin-bottom:40px}
+
+/* категории с фото и tilt */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/4;text-decoration:none;color:var(--ink);transform-style:preserve-3d;transition:transform 250ms var(--ease-out),box-shadow 250ms var(--ease-out)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(15,12,8,.92) 100%)}
+.cat:hover{box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.cat:hover img{transform:scale(1.07)}
+.cat-label{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.cat-label h3{font-size:clamp(15px,1.7vw,19px)}
+.cat-label .count{font-size:12px;color:var(--dust);white-space:nowrap}
+.cat-label .arrow{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#1A0E02;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;transition:transform 200ms var(--spring)}
+.cat:hover .arrow{transform:translateX(4px)}
+
+/* ===== ХИТЫ — инвентарные бирки ===== */
+.tags-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tag-card{
+  position:relative;border-radius:14px;padding:22px 20px 20px;
+  transition:transform 200ms var(--ease-out),box-shadow 200ms var(--ease-out);
+}
+.tag-card:hover{transform:translateY(-4px) rotate(-.4deg)}
+/* люверс бирки */
+.tag-card::before{
+  content:"";position:absolute;top:12px;right:14px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);box-shadow:inset 0 0 0 3px rgba(255,225,190,.28),0 1px 2px rgba(0,0,0,.6);
+}
+.sku{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.tag-card h3{font-family:'Onest';font-weight:700;text-transform:none;font-size:16.5px;line-height:1.35;margin-bottom:6px;min-height:44px}
+.fits{font-size:13px;color:var(--dust);margin-bottom:14px}
+.tag-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:'Russo One';font-size:22px;color:var(--accent)}
+.price small{font-family:'Onest';font-size:12px;color:var(--muted);display:block;font-weight:500}
+.add{min-height:42px;padding:8px 16px;border-radius:10px;font-size:14px}
+.stock{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ok);margin-bottom:6px}
+.stock i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
+
+/* ===== ШАГИ ===== */
+.how{border-radius:26px;padding:48px 44px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{border-top:3px solid var(--accent);padding-top:18px}
+.step .when{display:inline-block;background:rgba(255,107,26,.16);color:#FFB07A;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.step h3{font-size:16px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15px}
+
+/* ===== ПАРАЛЛАКС-ЛЕНТА ===== */
+.band{position:relative;height:54vh;min-height:340px;overflow:hidden;display:flex;align-items:center}
+.band-bg{position:absolute;inset:-18% 0;z-index:-1;will-change:transform}
+.band-bg img{width:100%;height:100%;object-fit:cover}
+.band-bg::after{content:"";position:absolute;inset:0;background:rgba(15,12,8,.45)}
+.band-quote{border-radius:22px;padding:28px 32px;max-width:560px}
+.band-quote p{font-family:'Russo One';font-size:clamp(18px,2.6vw,26px);text-transform:uppercase;line-height:1.3}
+.band-quote span{display:block;margin-top:10px;color:var(--dust);font-family:'Onest';font-size:14px;text-transform:none}
+
+/* ===== ДОСТАВКА ===== */
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.perk{border-radius:18px;padding:24px}
+.perk b{font-family:'Russo One';display:block;font-size:17px;margin-bottom:8px;text-transform:uppercase}
+.perk p{color:var(--muted);font-size:15px}
+
+/* ===== ФИНАЛ ===== */
+.final{text-align:center;padding:80px 0 100px}
+.final h2{font-size:clamp(26px,4.2vw,48px);margin-bottom:16px}
+.final h2 em{font-style:normal;color:var(--accent)}
+.final p{color:var(--muted);margin-bottom:30px}
+footer{padding:28px 0 110px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid rgba(255,225,190,.1)}
+
+/* ===== ДОК ===== */
+.dock{display:none;position:fixed;left:12px;right:12px;z-index:60;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:20px;padding:10px;align-items:center;gap:12px;transform:translateY(130%);transition:transform 420ms var(--spring)}
+.dock.show{transform:translateY(0)}
+.dock .dock-text{font-size:13.5px;font-weight:700;line-height:1.3;flex:1;min-width:0}
+.dock .dock-text small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.dock .btn{min-height:48px;padding:12px 18px;font-size:15px;flex-shrink:0}
+
+@media(max-width:980px){.cat-grid{grid-template-columns:repeat(2,1fr)}.tags-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:880px){
+  .steps,.perks{grid-template-columns:1fr}
+  .how{padding:36px 22px;border-radius:20px}
+  section{padding:52px 0}
+  .dock{display:flex}
+  .hero{min-height:86vh}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .tags-grid{grid-template-columns:1fr}
+  .cat-grid{gap:12px}
+  .cat{aspect-ratio:4/5}
+  .search-bar{flex-direction:column}
+  .search-bar .btn{width:100%}
+  .hero-stats{gap:10px}
+  .stat{min-width:calc(50% - 5px);flex:1}
+  .band-quote{padding:22px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  .anim,.anim-scale,.reveal,.stagger>*{opacity:1 !important;transform:none !important}
+  .marquee-track{animation:none}
+  .dock{transform:none}
+  .hero-bg,.band-bg{transform:none !important}
+}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ===== ФОЛБЭКИ, если фото не загрузились (офлайн/CSP) ===== */
+.noimg{background:
+  radial-gradient(60% 80% at 75% 20%, rgba(255,107,26,.28), transparent 60%),
+  radial-gradient(50% 70% at 15% 85%, rgba(199,178,153,.18), transparent 60%),
+  repeating-linear-gradient(-35deg, rgba(255,235,210,.04) 0 2px, transparent 2px 14px),
+  linear-gradient(160deg,#2A2418,#15130F)}
+.hero-bg.noimg::after,.band-bg.noimg::after{background:linear-gradient(180deg,rgba(21,19,15,.25),rgba(21,19,15,.85))}
+.cat.noimg::after{background:linear-gradient(180deg,transparent 35%,rgba(15,12,8,.92) 100%)}
+.cat.noimg:nth-child(2){background-color:#241E12;background-image:radial-gradient(60% 80% at 30% 25%,rgba(255,107,26,.22),transparent 60%),repeating-linear-gradient(45deg,rgba(255,235,210,.04) 0 2px,transparent 2px 14px)}
+.cat.noimg:nth-child(3){background-color:#1E2118;background-image:radial-gradient(70% 70% at 70% 70%,rgba(124,179,66,.16),transparent 60%),repeating-linear-gradient(-45deg,rgba(255,235,210,.04) 0 2px,transparent 2px 14px)}
+.cat.noimg:nth-child(4){background-color:#20191A;background-image:radial-gradient(60% 80% at 50% 10%,rgba(199,178,153,.2),transparent 60%)}
+</style>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <filter id="liquid-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence"/>
+      <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="40" xChannelSelector="R" yChannelSelector="B" result="displaced"/>
+      <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur"/>
+      <feComposite in="finalBlur" in2="finalBlur" operator="over"/>
+    </filter>
+  </defs>
+</svg>
+
+<header>
+  <nav class="nav glass glass-liquid">
+    <div class="logo">ГРЯЗЬ<b>&</b>ЖЕЛЕЗО</div>
+    <a class="btn-small" href="#catalog">Каталог</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-bg" id="heroBg">
+    <img referrerpolicy="no-referrer" onerror="imgFail(this)" src="https://images.unsplash.com/photo-1506797848948-339596317992?q=80&w=1800&auto=format&fit=crop" alt="Квадроцикл в пыли на гоночной трассе" fetchpriority="high">
+  </div>
+  <div class="hero-inner wrap">
+    <span class="kicker glass anim"><i></i>5 200+ позиций на складе</span>
+    <h1 class="anim d1">Запчасти, которые<br><em>не боятся грязи</em></h1>
+    <p class="lead anim d2">Детали для квадроциклов CFMOTO, BRP Can-Am, Polaris, Stels и Yamaha. Подберём по модели за 10 минут, отправим в день заказа.</p>
+    <div class="search-bar glass glass-liquid anim d3">
+      <input type="text" placeholder="Модель техники или артикул — напр. CFMOTO X8" aria-label="Поиск по модели или артикулу">
+      <a class="btn btn-cta" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>Подобрать</a>
+    </div>
+    <div class="hero-stats anim d4">
+      <div class="stat glass"><b>24 ч</b><span>отправка со склада</span></div>
+      <div class="stat glass"><b>10 мин</b><span>подбор по модели</span></div>
+      <div class="stat glass"><b>365 дн</b><span>гарантия на детали</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span><i>//</i>CFMOTO</span><span><i>//</i>BRP CAN-AM</span><span><i>//</i>POLARIS</span><span><i>//</i>STELS</span><span><i>//</i>YAMAHA</span><span><i>//</i>LINHAI</span><span><i>//</i>РУССКАЯ МЕХАНИКА</span><span><i>//</i>SEGWAY</span>
+    <span><i>//</i>CFMOTO</span><span><i>//</i>BRP CAN-AM</span><span><i>//</i>POLARIS</span><span><i>//</i>STELS</span><span><i>//</i>YAMAHA</span><span><i>//</i>LINHAI</span><span><i>//</i>РУССКАЯ МЕХАНИКА</span><span><i>//</i>SEGWAY</span>
+  </div>
+</div>
+
+<section id="catalog" class="wrap">
+  <h2 class="sec-title reveal">Каталог <em>по узлам</em></h2>
+  <p class="sec-sub reveal">Выберите узел — покажем всё, что подходит именно вашей технике.</p>
+  <div class="cat-grid stagger">
+    <a class="cat" href="#order">
+      <img referrerpolicy="no-referrer" onerror="imgFail(this)" loading="lazy" src="https://images.unsplash.com/photo-1701602078164-89eaa64496db?q=80&w=900&auto=format&fit=crop" alt="Квадроцикл на грунтовой дороге">
+      <div class="cat-label"><div><h3>Двигатель и&nbsp;ГРМ</h3><span class="count">1 240 позиций</span></div><span class="arrow">→</span></div>
+    </a>
+    <a class="cat" href="#order">
+      <img referrerpolicy="no-referrer" onerror="imgFail(this)" loading="lazy" src="https://images.unsplash.com/photo-1729730626222-d8a56e855f51?q=80&w=900&auto=format&fit=crop" alt="Красный квадроцикл">
+      <div class="cat-label"><div><h3>Вариатор и&nbsp;трансмиссия</h3><span class="count">860 позиций</span></div><span class="arrow">→</span></div>
+    </a>
+    <a class="cat" href="#order">
+      <img referrerpolicy="no-referrer" onerror="imgFail(this)" loading="lazy" src="https://images.unsplash.com/photo-1646722990660-ec71895a382a?q=80&w=900&auto=format&fit=crop" alt="Can-Am в поле">
+      <div class="cat-label"><div><h3>Подвеска и&nbsp;рулевое</h3><span class="count">1 030 позиций</span></div><span class="arrow">→</span></div>
+    </a>
+    <a class="cat" href="#order">
+      <img referrerpolicy="no-referrer" onerror="imgFail(this)" loading="lazy" src="https://images.unsplash.com/photo-1676315597385-6e919d61e88b?q=80&w=900&auto=format&fit=crop" alt="Квадроциклы зимой">
+      <div class="cat-label"><div><h3>Шины, диски, защита</h3><span class="count">740 позиций</span></div><span class="arrow">→</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="sec-title reveal">Хиты <em>со склада</em></h2>
+  <p class="sec-sub reveal">То, что чаще всего убивает грязь — и что мы всегда держим в наличии.</p>
+  <div class="tags-grid stagger">
+    <div class="tag-card glass glass-liquid">
+      <div class="sku">АРТ. CF-0800-062</div>
+      <span class="stock"><i></i>В наличии · 14 шт</span>
+      <h3>Ремень вариатора усиленный CVTech</h3>
+      <div class="fits">CFMOTO X8 / X10, Gladiator 850</div>
+      <div class="tag-bottom"><div class="price">4 690 ₽<small>розница</small></div><a class="btn btn-cta add" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>В заказ</a></div>
+    </div>
+    <div class="tag-card glass">
+      <div class="sku">АРТ. BRP-7034-11</div>
+      <span class="stock"><i></i>В наличии · 8 шт</span>
+      <h3>ШРУС наружный в сборе, передний мост</h3>
+      <div class="fits">Can-Am Outlander 650 / 800 / 1000</div>
+      <div class="tag-bottom"><div class="price">6 350 ₽<small>розница</small></div><a class="btn btn-cta add" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>В заказ</a></div>
+    </div>
+    <div class="tag-card glass">
+      <div class="sku">АРТ. ITP-5601-ML</div>
+      <span class="stock"><i></i>В наличии · 20 шт</span>
+      <h3>Шина ITP Mud Lite II 27×9-12</h3>
+      <div class="fits">Универсальная, грязевой протектор</div>
+      <div class="tag-bottom"><div class="price">11 900 ₽<small>за шт</small></div><a class="btn btn-cta add" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>В заказ</a></div>
+    </div>
+    <div class="tag-card glass">
+      <div class="sku">АРТ. PL-2520-KB</div>
+      <span class="stock"><i></i>В наличии · 26 шт</span>
+      <h3>Колодки тормозные керамика, комплект</h3>
+      <div class="fits">Polaris Sportsman 500–1000</div>
+      <div class="tag-bottom"><div class="price">1 850 ₽<small>комплект</small></div><a class="btn btn-cta add" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>В заказ</a></div>
+    </div>
+    <div class="tag-card glass">
+      <div class="sku">АРТ. ST-GR8-077</div>
+      <span class="stock"><i></i>В наличии · 31 шт</span>
+      <h3>Комплект сальников и подшипников ступицы</h3>
+      <div class="fits">Stels Guepard / Leopard 600–850</div>
+      <div class="tag-bottom"><div class="price">2 480 ₽<small>комплект</small></div><a class="btn btn-cta add" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>В заказ</a></div>
+    </div>
+    <div class="tag-card glass glass-liquid">
+      <div class="sku">АРТ. UN-OIL-4T10</div>
+      <span class="stock"><i></i>В наличии · 50+ шт</span>
+      <h3>Масло Motul 4T 10W-40 + фильтр, ТО-набор</h3>
+      <div class="fits">Под любую модель — соберём набор</div>
+      <div class="tag-bottom"><div class="price">3 200 ₽<small>набор</small></div><a class="btn btn-cta add" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>В заказ</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="wrap">
+  <div class="how glass reveal">
+    <h2 class="sec-title">Как заказать, <em>не зная артикула</em></h2>
+    <p class="sec-sub">Не нужно разбираться в каталогах. Назовите модель и что сломалось — остальное наша работа.</p>
+    <div class="steps stagger">
+      <div class="step"><span class="when">Шаг 1 · 2 минуты</span><h3>Напишите модель</h3><p>В Telegram или WhatsApp: модель, год и что случилось. Фото детали — ещё лучше.</p></div>
+      <div class="step"><span class="when">Шаг 2 · 10 минут</span><h3>Получите подбор</h3><p>Пришлём точные позиции с ценами: оригинал и качественные аналоги на выбор.</p></div>
+      <div class="step"><span class="when">Шаг 3 · в тот же день</span><h3>Отправим</h3><p>СДЭК, Почта, Boxberry — по всей России. Трек-номер в день оплаты.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="band-bg" id="bandBg">
+    <img referrerpolicy="no-referrer" onerror="imgFail(this)" loading="lazy" src="https://images.unsplash.com/photo-1654274860285-a3aeec2e594b?q=80&w=1800&auto=format&fit=crop" alt="Три квадроцикла в поле на фоне гор">
+  </div>
+  <div class="wrap">
+    <div class="band-quote glass glass-liquid reveal">
+      <p>«Сезон не ждёт, пока придёт деталь под заказ»</p>
+      <span>Поэтому ходовые позиции мы держим на складе, а не в каталоге поставщика.</span>
+    </div>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="perks stagger">
+    <div class="perk glass"><b>Гарантия 365 дней</b><p>На все детали, включая аналоги. Не подошло — вернём деньги или заменим без вопросов.</p></div>
+    <div class="perk glass"><b>Проверка перед отправкой</b><p>Каждую деталь сверяем с VIN и фотографируем для вас до упаковки.</p></div>
+    <div class="perk glass"><b>Оплата как удобно</b><p>Карта, счёт для юрлиц, наложенный платёж. Чек — всегда.</p></div>
+  </div>
+</section>
+
+<section class="final wrap reveal">
+  <h2>Грязь — это весело.<br>Простой в сезон — <em>нет.</em></h2>
+  <p>Напишите модель техники — через 10 минут у вас будет подбор с ценами.</p>
+  <a class="btn btn-cta" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>Подобрать запчасти</a>
+</section>
+</main>
+
+<footer class="wrap">ГРЯЗЬ&ЖЕЛЕЗО · запчасти для квадроциклов и мототехники · 2026<br>Фото: Unsplash (Appic, T. Delgado, R. Cain, S. Ciupka, G. Vaičiulėnas, I. B. S. Adiputra)</footer>
+
+<div class="dock glass glass-liquid" id="dock" role="complementary" aria-label="Быстрый подбор">
+  <div class="dock-text">Подбор за 10 минут<small>напишите модель — пришлём цены</small></div>
+  <a class="btn btn-cta" href="https://t.me/ВАШ_ЮЗЕРНЕЙМ" target="_blank" rel="noopener"><span class="shine"></span>Подобрать</a>
+</div>
+
+<script>
+
+// Фолбэк: фото не загрузилось — включаем стилизованный фон
+function imgFail(img){
+  const host = img.closest('.cat, .hero-bg, .band-bg');
+  if(host) host.classList.add('noimg');
+  img.remove();
+}
+// Scroll reveal
+const io = new IntersectionObserver(entries=>{
+  for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }
+},{threshold:.15, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.stagger').forEach(el=>io.observe(el));
+
+// Параллакс hero и фотоленты
+const heroBg = document.getElementById('heroBg');
+const bandBg = document.getElementById('bandBg');
+const band = bandBg.closest('.band');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){
+  let ticking=false;
+  addEventListener('scroll',()=>{
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{
+      const y=scrollY;
+      heroBg.style.transform=`translateY(${y*0.22}px)`;
+      const r=band.getBoundingClientRect();
+      if(r.top<innerHeight&&r.bottom>0){
+        bandBg.style.transform=`translateY(${(r.top-innerHeight/2)*0.12}px)`;
+      }
+      ticking=false;
+    });
+  },{passive:true});
+}
+
+// Док после ухода hero
+const dock=document.getElementById('dock');
+new IntersectionObserver(([e])=>{dock.classList.toggle('show',!e.isIntersecting);},{threshold:0})
+  .observe(document.querySelector('.hero'));
+
+// Поиск ведёт в мессенджер с предзаполненной моделью
+document.querySelector('.search-bar .btn').addEventListener('click',function(ev){
+  const v=document.querySelector('.search-bar input').value.trim();
+  if(v){ this.href='https://t.me/ВАШ_ЮЗЕРНЕЙМ?text='+encodeURIComponent('Подберите запчасти: '+v); }
+});
+</script>
+</body>
+</html>
