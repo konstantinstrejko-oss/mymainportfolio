@@ -35,9 +35,19 @@ function runPreloader(done) {
   const logoSpans = preloader.querySelectorAll('.preloader__logo span');
   const state = { p: 0 };
 
-  const tl = gsap.timeline({
-    onComplete() { preloader.remove(); done(); }
-  });
+  /* Страховка: если анимация не отработает (вкладка в фоне, сбой gsap),
+     прелоадер всё равно снимется и сайт не останется висеть. */
+  let finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearTimeout(failsafe);
+    if (preloader.isConnected) preloader.remove();
+    done();
+  }
+  const failsafe = setTimeout(finish, 4000);
+
+  const tl = gsap.timeline({ onComplete: finish });
   tl.to(logoSpans, { y: 0, duration: 0.7, stagger: 0.05, ease: 'power3.out' })
     .to(state, {
       p: 100, duration: 1.4, ease: 'power2.inOut',
